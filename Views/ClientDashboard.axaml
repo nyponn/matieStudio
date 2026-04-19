@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+     xmlns:vm="clr-namespace:ekz.ViewModels"
+     x:Class="ekz.Views.ClientDashboard"
+     x:DataType="vm:MainWindowViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Мой баланс" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding CurrentBalanceText}" FontSize="24" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <NumericUpDown Value="{Binding TopUpAmount, Mode=TwoWay}"
+                           Minimum="100"
+                           Maximum="10000"
+                           FormatString="F0" />
+            <Button Content="Пополнить с карты" Width="150" Command="{Binding TopUpCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Мои записи" FontSize="20" FontWeight="SemiBold" />
+          <ItemsControl ItemsSource="{Binding MyAppointments}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:AppointmentViewModel">
+                <Border Margin="0,0,0,8" BorderBrush="#E0E0E0" BorderThickness="1" Padding="12" Background="White">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding ServiceName}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding MasterName}"
+                               Foreground="#555555"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SlotDisplayText}" />
+                    <TextBlock Text="{Binding Status}" Foreground="Green" />
+                    <TextBlock Text="{Binding QueueDisplayText}" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Написать отзыв" FontSize="20" FontWeight="SemiBold" />
+          <ComboBox SelectedItem="{Binding SelectedService}" ItemsSource="{Binding Services}" MinWidth="260">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:ServiceViewModel">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Slider Value="{Binding ReviewRating}" Minimum="1" Maximum="5" />
+          <TextBox Text="{Binding ReviewComment}" AcceptsReturn="True" Watermark="Комментарий..." />
+          <Button Content="Отправить отзыв" Width="150" Command="{Binding AddReviewCommand}" />
+          <TextBlock Text="{Binding StatusText}"
+                     Foreground="#7A3D00"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

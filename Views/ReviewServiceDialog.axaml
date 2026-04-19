@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ekz.ViewModels"
+        x:Class="ekz.Views.ReviewServiceDialog"
+        Width="440"
+        Height="420"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="Отзыв">
+    <Grid Margin="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" RowSpacing="10">
+        <TextBlock x:Name="serviceTitleBlock"
+                   FontWeight="SemiBold"
+                   FontSize="15"
+                   TextWrapping="Wrap" />
+        <StackPanel Grid.Row="1" Spacing="6">
+            <RadioButton x:Name="aboutServiceRadio"
+                         Content="Об услуге"
+                         GroupName="rev"
+                         IsChecked="True" />
+            <RadioButton x:Name="aboutMasterRadio"
+                         Content="О мастере"
+                         GroupName="rev" />
+        </StackPanel>
+        <TextBlock Grid.Row="2"
+                   Text="Мастер (если отзыв о мастере)"
+                   Opacity="0.75" />
+        <ComboBox x:Name="masterCombo"
+                  Grid.Row="3"
+                  IsEnabled="False">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:MasterViewModel">
+                    <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    Spacing="12">
+            <TextBlock VerticalAlignment="Center"
+                       Text="Оценка (1–5):" />
+            <Slider x:Name="ratingSlider"
+                    Minimum="1"
+                    Maximum="5"
+                    Width="200"
+                    Value="5"
+                    TickFrequency="1"
+                    IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="ratingLabel"
+                       VerticalAlignment="Center"
+                       Text="5" />
+        </StackPanel>
+        <TextBox x:Name="commentBox"
+                 Grid.Row="5"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 Watermark="Текст отзыва..."
+                 MinHeight="120" />
+        <StackPanel Grid.Row="6"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+            <Button x:Name="cancelButton"
+                    Content="Отмена"
+                    Width="100" />
+            <Button x:Name="okButton"
+                    Content="Отправить"
+                    Width="120" />
+        </StackPanel>
+    </Grid>
+</Window>

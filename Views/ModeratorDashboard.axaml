@@ -1,0 +1,172 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+     xmlns:vm="clr-namespace:ekz.ViewModels"
+     x:Class="ekz.Views.ModeratorDashboard"
+     x:DataType="vm:MainWindowViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Управление услугами" FontSize="20" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Добавить услугу" Width="140" Command="{Binding AddServiceCommand}" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Services}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ServiceViewModel">
+                <Border Margin="0,0,0,8" BorderBrush="#E0E0E0" BorderThickness="1" Padding="12" Background="White">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding PriceText}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding UpdatedText}" Foreground="Gray" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                      <Button Content="Выбрать"
+                              Width="90"
+                              Command="{Binding $parent[UserControl].DataContext.SelectServiceCommand}"
+                              CommandParameter="{Binding}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Border Margin="0,16,0,0"
+                  Padding="14"
+                  BorderBrush="#C9C9C9"
+                  BorderThickness="1"
+                  Background="#FFF9F9F9"
+                  IsVisible="{Binding ServiceEditorActive}">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Редактирование выбранной услуги"
+                         FontWeight="SemiBold" />
+              <TextBox Watermark="Название"
+                       Text="{Binding ServiceEditName}" />
+              <TextBox Watermark="Описание"
+                       Text="{Binding ServiceEditDescription}"
+                       AcceptsReturn="True"
+                       TextWrapping="Wrap"
+                       MinHeight="100" />
+              <StackPanel Orientation="Horizontal"
+                          Spacing="10">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Цена, ₽"
+                             Opacity="0.65"
+                             FontSize="11" />
+                  <NumericUpDown Minimum="0"
+                                   Maximum="1000000"
+                                   Increment="100"
+                                   FormatString="F2"
+                                   Value="{Binding ServiceEditPrice}" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Длительность, мин."
+                             Opacity="0.65"
+                             FontSize="11" />
+                  <NumericUpDown Minimum="15"
+                                   Maximum="600"
+                                   Increment="15"
+                                   Value="{Binding ServiceEditDurationMinutes}" />
+                </StackPanel>
+              </StackPanel>
+              <TextBlock Text="Коллекция / направление"
+                         Opacity="0.65"
+                         FontSize="11" />
+              <ComboBox MinWidth="260"
+                        ItemsSource="{Binding Collections}"
+                        SelectedItem="{Binding ServiceEditCollection}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CollectionViewModel">
+                    <TextBlock Text="{Binding Name}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <CheckBox Content="Услуга в ветке «Кастом» (кастомизация)"
+                        IsChecked="{Binding ServiceEditIsCustomCosplay}" />
+              <CheckBox Content="Связана с праздником"
+                        IsChecked="{Binding ServiceEditIsHolidayRelated}" />
+              <Button Content="Сохранить изменения"
+                      Width="200"
+                      HorizontalAlignment="Left"
+                      Command="{Binding SaveServiceEditsCommand}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Привязка к мастерам" FontSize="20" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <ComboBox SelectedItem="{Binding SelectedService}" ItemsSource="{Binding Services}" MinWidth="160">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ServiceViewModel">
+                  <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox SelectedItem="{Binding SelectedMaster}" ItemsSource="{Binding Masters}" MinWidth="160">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:MasterViewModel">
+                  <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Content="Привязать" Width="100" Command="{Binding BindServiceCommand}" />
+            <Button Content="Отвязать" Width="100" Command="{Binding UnbindServiceCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Коллекции и направления" FontSize="20" FontWeight="SemiBold" />
+          <ItemsControl ItemsSource="{Binding Collections}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CollectionViewModel">
+                <Border Margin="0,0,0,8" BorderBrush="#E8E8E8" BorderThickness="1" Padding="12" Background="White">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="#555555" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Повышение квалификации мастеров" FontSize="20" FontWeight="SemiBold" />
+          <ItemsControl ItemsSource="{Binding Masters}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:MasterViewModel">
+                <Border Margin="0,0,0,8" BorderBrush="#E0E0E0" BorderThickness="1" Padding="12" Background="White">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                      <TextBlock Text="{Binding QualificationLevel, StringFormat='Уровень: {0}'}" />
+                      <TextBlock Text="{Binding PromotionRequested, StringFormat='Заявка: {0}'}" Foreground="Orange" />
+                    </StackPanel>
+                    <Button Content="Повысить"
+                            Width="100"
+                            Command="{Binding $parent[UserControl].DataContext.PromoteMasterCommand}"
+                            CommandParameter="{Binding}" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <TextBlock Text="{Binding StatusText}"
+                 Foreground="#7A3D00"
+                 TextWrapping="Wrap"
+                 HorizontalAlignment="Center"
+                 Margin="0,8,0,0" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

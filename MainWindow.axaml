@@ -1,0 +1,330 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:ekz.ViewModels"
+        xmlns:views="clr-namespace:ekz.Views"
+        mc:Ignorable="d"
+        x:Class="ekz.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1280"
+        Height="820"
+        MinWidth="1280"
+        MinHeight="820"
+        MaxWidth="1280"
+        MaxHeight="820"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="0"
+        Title="Матье"
+        Background="#FFF7F6F2">
+
+    <Border BorderBrush="#2F2F2F"
+            BorderThickness="1"
+            Background="White">
+        <Grid RowDefinitions="Auto,*"
+              Margin="8">
+            <Grid Name="TitleBarGrid"
+                  Grid.Row="0"
+                  ColumnDefinitions="*,Auto"
+                  Margin="0,0,0,8"
+                  Background="Transparent">
+                <TextBlock Text="Матье"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="6">
+                    <Button Name="MinimizeButton"
+                            Content="Свернуть"
+                            Width="90"
+                            Height="28"
+                            Padding="10,0" />
+                    <Button Name="CloseButton"
+                            Content="Закрыть"
+                            Width="90"
+                            Height="28"
+                            Padding="10,0" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="220,*,200"
+                  RowDefinitions="*">
+
+                <!-- Левая панель -->
+                <Border Grid.Column="0"
+                        Margin="0,0,14,0"
+                        BorderBrush="#B3B3B3"
+                        BorderThickness="1"
+                        CornerRadius="2"
+                        Background="#FFFDFDFD">
+                    <Grid RowDefinitions="Auto,*,Auto"
+                          Margin="12">
+                        <Border Width="142"
+                                Height="92"
+                                BorderBrush="#A6A6A6"
+                                BorderThickness="1"
+                                Background="#FFF4F4F4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top">
+                            <Panel>
+                                <TextBlock x:Name="logoPlaceholder"
+                                           Text="Лого"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           FontWeight="SemiBold" />
+                                <Image x:Name="logoImage"
+                                       Width="136"
+                                       Height="86"
+                                       Stretch="Uniform"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsVisible="False" />
+                            </Panel>
+                        </Border>
+
+                        <StackPanel Grid.Row="2"
+                                    VerticalAlignment="Bottom"
+                                    Spacing="10">
+                            <Button Content="Услуги"
+                                    Height="38"
+                                    Command="{Binding ShowCatalogCommand}" />
+                            <Button Content="Кабинет"
+                                    Height="38"
+                                    IsVisible="{Binding CanOpenCabinet}"
+                                    Command="{Binding OpenCabinetCommand}" />
+                            <Button Content="Вход"
+                                    Height="38"
+                                    IsVisible="{Binding ShowGuestLogin}"
+                                    Command="{Binding ShowLoginCommand}" />
+                            <Button Content="Выход"
+                                    Height="38"
+                                    IsVisible="{Binding IsAuthenticated}"
+                                    Command="{Binding LogoutCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Центр -->
+                <Grid Grid.Column="1"
+                      Margin="0,0,14,0"
+                      RowDefinitions="Auto,*,Auto">
+
+                    <StackPanel Grid.Row="0"
+                                Orientation="Horizontal"
+                                Spacing="8"
+                                Margin="0,0,0,10"
+                                IsVisible="{Binding IsCatalogArea}">
+                        <RadioButton Content="Кастом"
+                                     Width="140"
+                                     Height="34"
+                                     GroupName="svcKind"
+                                     IsChecked="{Binding IsCustomTabChecked}" />
+                        <RadioButton Content="Косплей"
+                                     Width="140"
+                                     Height="34"
+                                     GroupName="svcKind"
+                                     IsChecked="{Binding IsCosplayTabChecked}" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="1">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      IsVisible="{Binding IsCatalogArea}">
+                            <ItemsControl ItemsSource="{Binding VisibleServices}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ServiceViewModel">
+                                        <Border Margin="0,0,0,14"
+                                                BorderBrush="#5C5C5C"
+                                                BorderThickness="1"
+                                                Background="#FFFDFDFD"
+                                                Padding="16">
+                                            <Grid ColumnDefinitions="140,*,Auto"
+                                                  ColumnSpacing="14">
+                                                <Border Width="126"
+                                                        Height="94"
+                                                        BorderBrush="#5C5C5C"
+                                                        BorderThickness="1"
+                                                        Background="#FFF8F8F8">
+                                                    <Panel>
+                                                        <TextBlock Text="Фото"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center" />
+                                                        <Image Width="126"
+                                                               Height="94"
+                                                               Stretch="UniformToFill"
+                                                               Source="{Binding PreviewImage}"
+                                                               IsVisible="{Binding HasPhoto}" />
+                                                    </Panel>
+                                                </Border>
+
+                                                <StackPanel Grid.Column="1"
+                                                            VerticalAlignment="Center"
+                                                            Spacing="6">
+                                                    <TextBlock Text="{Binding Name}"
+                                                               FontWeight="SemiBold"
+                                                               FontSize="15" />
+                                                    <TextBlock Text="{Binding Description}"
+                                                               TextWrapping="Wrap" />
+                                                    <TextBlock Foreground="#666666"
+                                                               Text="{Binding MastersSummaryText}"
+                                                               TextWrapping="Wrap" />
+                                                    <TextBlock Foreground="#666666"
+                                                               Text="{Binding CollectionName}" />
+                                                    <TextBlock Foreground="#666666"
+                                                               Text="{Binding UpdatedText}" />
+                                                    <TextBlock Text="{Binding PriceText}"
+                                                               FontWeight="SemiBold" />
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2"
+                                                            VerticalAlignment="Center"
+                                                            Spacing="8"
+                                                            MinWidth="120">
+                                                    <TextBlock Text="{Binding DurationText}"
+                                                               HorizontalAlignment="Right"
+                                                               Foreground="#555555" />
+                                                    <Button Content="Записаться"
+                                                            Click="OnBookClick" />
+                                                    <Button Content="Отзыв"
+                                                            Click="OnReviewClick" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <Border Padding="18"
+                                IsVisible="{Binding IsLoginArea}"
+                                BorderBrush="#5C5C5C"
+                                BorderThickness="1"
+                                Background="#FFFDFDFD">
+                            <StackPanel Spacing="10"
+                                        MaxWidth="420"
+                                        HorizontalAlignment="Left">
+                                <TextBlock Text="Авторизация"
+                                           FontSize="20"
+                                           FontWeight="SemiBold" />
+                                <TextBox Watermark="Email"
+                                         Text="{Binding LoginEmail}" />
+                                <TextBox Watermark="Пароль"
+                                         PasswordChar="*"
+                                         Text="{Binding LoginPassword}" />
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="8">
+                                    <Button Content="Войти"
+                                            Width="120"
+                                            Command="{Binding LoginCommand}" />
+                                    <Button Content="Регистрация"
+                                            Width="120"
+                                            Command="{Binding ShowRegisterCommand}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding StatusText}"
+                                           Foreground="#7A3D00"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Padding="18"
+                                IsVisible="{Binding IsRegisterArea}"
+                                BorderBrush="#5C5C5C"
+                                BorderThickness="1"
+                                Background="#FFFDFDFD">
+                            <StackPanel Spacing="10"
+                                        MaxWidth="460"
+                                        HorizontalAlignment="Left">
+                                <TextBlock Text="Регистрация"
+                                           FontSize="20"
+                                           FontWeight="SemiBold" />
+                                <TextBox Watermark="ФИО"
+                                         Text="{Binding RegisterName}" />
+                                <TextBox Watermark="Email"
+                                         Text="{Binding RegisterEmail}" />
+                                <TextBox Watermark="Телефон"
+                                         Text="{Binding RegisterPhone}" />
+                                <TextBox Watermark="Пароль"
+                                         PasswordChar="*"
+                                         Text="{Binding RegisterPassword}" />
+                                <TextBlock Text="Роль после регистрации: клиент"
+                                           Opacity="0.65" />
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="8">
+                                    <Button Content="Создать аккаунт"
+                                            Width="140"
+                                            Command="{Binding RegisterCommand}" />
+                                    <Button Content="Назад ко входу"
+                                            Width="140"
+                                            Command="{Binding ShowLoginCommand}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding StatusText}"
+                                           Foreground="#7A3D00"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <views:ClientDashboard IsVisible="{Binding IsClientCabinet}" />
+                        <views:ModeratorDashboard IsVisible="{Binding IsModeratorCabinet}" />
+                        <views:AdminDashboard IsVisible="{Binding IsAdminCabinet}" />
+                        <views:MasterDashboard IsVisible="{Binding IsMasterCabinet}" />
+                    </Grid>
+
+                    <Border Grid.Row="2"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Padding="10,6"
+                            BorderBrush="#5C5C5C"
+                            BorderThickness="1"
+                            Background="#FFFDFDFD"
+                            IsVisible="{Binding IsCatalogArea}">
+                        <TextBlock Text="{Binding PaginationText}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Правая панель -->
+                <Grid Grid.Column="2"
+                      RowDefinitions="Auto,Auto,Auto,*,Auto"
+                      VerticalAlignment="Stretch"
+                      IsVisible="{Binding IsCatalogArea}">
+                    <TextBox Grid.Row="0"
+                             MinWidth="180"
+                             Watermark="Поиск"
+                             Text="{Binding SearchText}" />
+                    <TextBlock Grid.Row="1"
+                               Margin="0,6,0,0"
+                               Text="Коллекция"
+                               Opacity="0.65" />
+                    <ComboBox Grid.Row="2"
+                              MinWidth="180"
+                              Margin="0,8,0,0"
+                              ItemsSource="{Binding CollectionFilterOptions}"
+                              SelectedItem="{Binding SelectedCollectionFilter}" />
+                    <StackPanel Grid.Row="4"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                Spacing="14"
+                                Margin="0,24,0,0">
+                        <Button Content="◄"
+                                Width="48"
+                                Height="48"
+                                FontSize="22"
+                                Command="{Binding PrevPageCommand}" />
+                        <Button Content="►"
+                                Width="48"
+                                Height="48"
+                                FontSize="22"
+                                Command="{Binding NextPageCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

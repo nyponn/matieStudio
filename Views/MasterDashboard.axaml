@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+     xmlns:vm="clr-namespace:ekz.ViewModels"
+     x:Class="ekz.Views.MasterDashboard"
+     x:DataType="vm:MainWindowViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Мои клиенты и записи" FontSize="20" FontWeight="SemiBold" />
+            <ItemsControl ItemsSource="{Binding MasterSchedule}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:AppointmentViewModel">
+                <Border Margin="0,0,0,8" BorderBrush="#E0E0E0" BorderThickness="1" Padding="12" Background="White">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding ClientName}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding ServiceName}" />
+                    <TextBlock Text="{Binding SlotDisplayText}" />
+                    <TextBlock Text="{Binding QueueDisplayText}" />
+                    <TextBlock Text="{Binding Status}" Foreground="Green" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="#5C5C5C" BorderThickness="1" Padding="20" Background="#FFFDFDFD">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+          <Button Content="Отправить заявку на повышение" Width="280" Height="40" Command="{Binding RequestPromotionCommand}" />
+        </StackPanel>
+      </Border>
+      <TextBlock Text="{Binding StatusText}"
+                 Foreground="#7A3D00"
+                 TextWrapping="Wrap"
+                 HorizontalAlignment="Center" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

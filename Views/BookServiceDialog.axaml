@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ekz.ViewModels"
+        x:Class="ekz.Views.BookServiceDialog"
+        Width="420"
+        Height="260"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="Запись на услугу">
+    <Grid Margin="16" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock x:Name="serviceTitleBlock"
+                   FontWeight="SemiBold"
+                   FontSize="16"
+                   TextWrapping="Wrap" />
+        <TextBlock Grid.Row="1"
+                   Text="Выберите мастера"
+                   Opacity="0.75" />
+        <ComboBox x:Name="masterCombo"
+                  Grid.Row="2">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:MasterViewModel">
+                    <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock x:Name="hintBlock"
+                   Grid.Row="3"
+                   Foreground="#7A3D00"
+                   TextWrapping="Wrap"
+                   VerticalAlignment="Top" />
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+            <Button x:Name="cancelButton"
+                    Content="Отмена"
+                    Width="100" />
+            <Button x:Name="okButton"
+                    Content="Записаться"
+                    Width="120" />
+        </StackPanel>
+    </Grid>
+</Window>
